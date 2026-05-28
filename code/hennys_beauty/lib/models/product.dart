@@ -50,7 +50,7 @@ class Product {
   }
 
 
-  // Converts this Product to a JSON map for SharedPreferences storage.
+  // Converts this Product to a JSON map for local file storage.
   // Returns:
   //  - a map of key-value pairs representing this product
   Map<String, dynamic> toJson() {

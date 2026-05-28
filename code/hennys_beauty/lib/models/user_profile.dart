@@ -1,6 +1,6 @@
 
 // Represents the user's skin profile collected during the quiz
-// and store it in SharedPreferences
+// and stored in a local JSON file on device
 
 class UserProfile {
   // The user's skin type
@@ -39,7 +39,7 @@ class UserProfile {
   }
 
 
-  // Converts this UserProfile to a JSON map for SharedPreferences storage.
+  // Converts this UserProfile to a JSON map for local file storage.
   // Returns:
   //  - a map of key-value pairs representing this profile
   Map<String, dynamic> toJson() {

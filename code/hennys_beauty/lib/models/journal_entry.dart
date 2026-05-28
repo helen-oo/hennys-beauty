@@ -34,7 +34,7 @@ class JournalEntry {
   });
 
 
-  // Creates a JournalEntry from a JSON map loaded from SharedPreferences.
+  // Creates a JournalEntry from a JSON map loaded from a local JSON file.
   // Parameters:
   //  - json: a map of key-value pairs previously saved by toJson()
   // Returns:
@@ -50,7 +50,7 @@ class JournalEntry {
   }
 
 
-  // Converts this JournalEntry to a JSON map for SharedPreferences storage.
+  // Converts this JournalEntry to a JSON map for local file storage.
   // DateTime is encoded as an ISO 8601 string so it can be stored as text.
   // Returns:
   //  - a map of key-value pairs representing this entry

@@ -34,7 +34,7 @@ class RoutineEntry {
   });
 
 
-  // Creates a RoutineEntry from a JSON map loaded from SharedPreferences.
+  // Creates a RoutineEntry from a JSON map loaded from a local JSON file.
   // Parameters:
   //  - json: a map of key-value pairs previously saved by toJson()
   // Returns:
@@ -50,7 +50,7 @@ class RoutineEntry {
   }
 
 
-  // Converts this RoutineEntry to a JSON map for SharedPreferences storage.
+  // Converts this RoutineEntry to a JSON map for local file storage.
   // Returns:
   //  - a map of key-value pairs representing this entry
   Map<String, dynamic> toJson() {

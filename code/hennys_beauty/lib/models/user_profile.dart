@@ -18,7 +18,7 @@ class UserProfile {
   //  - skinType: the user's skin type from the quiz
   //  - concerns: the list of skin concerns the user selected
   //  - locale: the user's preferred language code (defaults to English)
-  const UserProfile({
+  UserProfile({
     required this.skinType,
     required this.concerns,
     this.locale ='en',

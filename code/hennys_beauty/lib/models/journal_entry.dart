@@ -25,7 +25,7 @@ class JournalEntry {
   //  - skinFeeling: skin rating from 1 to 5
   //  - notes: optional notes about the user's skin
   //  - photo: the progress photo
-  const JournalEntry({
+  JournalEntry({
     required this.id,
     required this.createdAt,
     required this.skinFeeling,

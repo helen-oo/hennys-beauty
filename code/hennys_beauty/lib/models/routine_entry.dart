@@ -25,7 +25,7 @@ class RoutineEntry {
   //  - productBrand: brand name of the product
   //  - productImageUrl: link to the product image
   //  - productCategory: product type
-  const RoutineEntry({
+  RoutineEntry({
     required this.productId,
     required this.productName,
     required this.productBrand,

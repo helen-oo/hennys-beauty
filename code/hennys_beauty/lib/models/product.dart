@@ -25,7 +25,7 @@ class Product {
   //  - brand: the brand name
   //  - imageUrl: link to the product image
   //  - category: product type
-  const Product({
+  Product({
     required this.id,
     required this.name,
     required this.brand,

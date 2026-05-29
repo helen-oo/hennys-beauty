@@ -1,5 +1,5 @@
 
-// Represents a single daily skin journal entry.
+// Represents a single daily makeup journal entry.
 
 class JournalEntry {
   // The unique identifier for the entry
@@ -8,10 +8,10 @@ class JournalEntry {
   // The date this entry was created at
   final DateTime createdAt;
 
-  // How the user's skin felt that day between 1 to 5
-  final int skinFeeling;
+  // How the user's makeup look turned out, rated between 1 to 5
+  final int rating;
 
-  // Optional notes the user wrote about their skin that day
+  // Optional notes the user wrote about their makeup look that day
   final String notes;
 
   // The progress photo, null if no photo was taken
@@ -22,13 +22,13 @@ class JournalEntry {
   // Parameters:
   //  - id: unique identifier for this entry
   //  - createdAt: the date this entry was created
-  //  - skinFeeling: skin rating from 1 to 5
-  //  - notes: optional notes about the user's skin
+  //  - rating: look rating from 1 to 5
+  //  - notes: optional notes about the user's makeup look
   //  - photo: the progress photo
   JournalEntry({
     required this.id,
     required this.createdAt,
-    required this.skinFeeling,
+    required this.rating,
     this.notes = '',
     this.photo,
   });
@@ -43,7 +43,7 @@ class JournalEntry {
     return JournalEntry(
       id: json['id'] ?? '',
       createdAt: DateTime.parse(json['date']),
-      skinFeeling: json['skinFeeling'] ?? 1,
+      rating: json['rating'] ?? 1,
       notes: json['notes'] ?? '',
       photo: json['photo'],
     );
@@ -51,14 +51,13 @@ class JournalEntry {
 
 
   // Converts this JournalEntry to a JSON map for local file storage.
-  // DateTime is encoded as an ISO 8601 string so it can be stored as text.
   // Returns:
   //  - a map of key-value pairs representing this entry
   Map<String, dynamic> toJson() {
     return {
       'id': id,
       'date': createdAt.toIso8601String(),
-      'skinFeeling': skinFeeling,
+      'rating': rating,
       'notes': notes,
       'photo': photo,
     };

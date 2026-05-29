@@ -5,7 +5,7 @@ import 'package:hennys_beauty/services/storage_service.dart';
 // Manages the user's profile and preferred locale for the whole app.
 
 class UserProvider extends ChangeNotifier {
-  // The user's skin profile
+  // The user's makeup profile
   UserProfile? _profile;
 
   // The current app language and defaults to English
@@ -52,9 +52,9 @@ class UserProvider extends ChangeNotifier {
     if (_profile == null) return;
     _locale = Locale(languageCode);
     _profile = UserProfile(
-      skinType: _profile!.skinType,
-      concerns: _profile!.concerns,
-      locale: languageCode,
+      makeupCategories: _profile!.makeupCategories,
+    preferences: _profile!.preferences,
+    locale: languageCode,
     );
     await _storage.saveProfile(_profile!);
     notifyListeners();

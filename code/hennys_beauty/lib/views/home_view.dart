@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:hennys_beauty/views/profile_view.dart';
+import 'package:hennys_beauty/views/routine_view.dart';
 
 class HomeView extends StatefulWidget {
   const HomeView({super.key});
@@ -14,9 +16,9 @@ class _HomeViewState extends State<HomeView> {
   final List<Widget> _views = const [
     Center(child: Text('Home')),
     Center(child: Text('Discover')),
-    Center(child: Text('Routine')),
+    RoutineView(),
     Center(child: Text('Journal')),
-    Center(child: Text('Profile')),
+    ProfileView(),
   ];
 
 

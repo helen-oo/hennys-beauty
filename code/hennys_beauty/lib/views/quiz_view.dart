@@ -14,22 +14,26 @@ class QuizView extends StatefulWidget {
 }
 
 class _QuizViewState extends State<QuizView> {
-  // The skin type the user selected
-  String? _skinType;
+  // The makeup types the user selected
+  final List<String> _makeupCategories = [];
 
-  // The concerns the user have selected
-  final List<String> _concerns = [];
+  // The product preferences the user selected
+  final List<String> _preferences = [];
 
-  // The available concern options
-  final List<String> _concernOptions = [
-    'Acne',
-    'Enlarged pores',
-    'Dryness',
-    'Redness',
-    'Dark spots',
-    'Aging / wrinkles',
-    'Dullness',
-    'Sensitivity',
+  // The available makeup category options for Question 1
+  final List<String> _categoryOptions = [
+    'Foundation',
+    'Lip products',
+    'Eye makeup',
+    'Blush / Bronzer',
+  ];
+
+  // The available preference options for Question 2
+  final List<String> _preferenceOptions = [
+    'Oil free',
+    'Hypoallergenic',
+    'Vegan',
+    'Cruelty free',
   ];
 
 
@@ -37,14 +41,58 @@ class _QuizViewState extends State<QuizView> {
   // Uses pushReplacement so the user cannot go back to the quiz.
   Future<void> _finishQuiz() async {
     final profile = UserProfile(
-      skinType: _skinType!,
-      concerns: _concerns,
+      makeupCategories: _makeupCategories,
+      preferences: _preferences,
     );
-    await Provider.of<UserProvider>(context, listen: false).saveProfile(profile);
+    final userProvider = Provider.of<UserProvider>(context, listen: false);
+    await userProvider.saveProfile(profile);
     if (!context.mounted) return;
     Navigator.pushReplacement(
       context,
       MaterialPageRoute(builder: (_) => const HomeView()),
+    );
+  }
+
+
+
+  // Builds a row of multi-select chips from a list of options.
+  Widget _buildChips(List<String> options, List<String> selectedList) {
+    return Wrap(
+      spacing: 8,
+      runSpacing: 8,
+      children: options.map((option) {
+        final isSelected = selectedList.contains(option);
+        return Semantics(
+          label: '$option, ${isSelected ? 'selected' : 'not selected'}',
+          button: true,
+          child: GestureDetector(
+            onTap: () {
+              setState(() {
+                if (isSelected) {
+                  selectedList.remove(option);
+                } else {
+                  selectedList.add(option);
+                }
+              });
+            },
+            child: Chip(
+              label: Text(option),
+              backgroundColor: isSelected
+                  ? const Color(0xFF7F77DD)
+                  : Colors.white,
+              side: BorderSide(
+                color: isSelected
+                    ? const Color(0xFF7F77DD)
+                    : Colors.grey.shade300,
+              ),
+              labelStyle: TextStyle(
+                // white text on purple background, black text on white background
+                color: isSelected ? Colors.white : Colors.black,
+              ),
+            ),
+          ),
+        );
+      }).toList(),
     );
   }
 
@@ -62,51 +110,25 @@ class _QuizViewState extends State<QuizView> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+
             // Welcome Header
             const Text(
-              "Let's set up your skin profile",
+              "Let's set up your makeup profile",
               style: TextStyle(
                 fontSize: 22,
-                fontWeight: FontWeight.bold
+                fontWeight: FontWeight.bold,
               ),
             ),
             const SizedBox(height: 8),
             const Text(
-              "Answer 2 quick questions and we'll craft a routine tuned to your skin.",
+              "Answer 2 quick questions and we'll help you discover products you'll love.",
               style: TextStyle(color: Colors.grey),
             ),
             const SizedBox(height: 24),
-            // Skin type section
+
+            // -- Question 1: Makeup categories --
             const Text(
-              "What's your skin type?",
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
-            ),
-            const SizedBox(height: 12),
-            DropdownButtonFormField<String>(
-              initialValue: _skinType,
-              hint: const Text('Select your skin type'),
-              decoration: InputDecoration(
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-              ),
-              items: ['Oily', 'Dry', 'Combination', 'Normal'].map((type) {
-                return DropdownMenuItem<String> (
-                  value: type,
-                  child: Text(type),
-                );
-              }).toList(),
-              onChanged: (value) {
-                setState(() {
-                  _skinType = value;
-                });
-              },
-            ),
-            const SizedBox(height: 24),
-            // Concerns Section
-            const Text(
-              'What are your main concerns?',
+              'What makeup do you use?',
               style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
             ),
             const SizedBox(height: 4),
@@ -115,49 +137,28 @@ class _QuizViewState extends State<QuizView> {
               style: TextStyle(color: Colors.grey, fontSize: 13),
             ),
             const SizedBox(height: 12),
-            // Multi-select concern chips
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: _concernOptions.map((concern) {
-                final isSelected = _concerns.contains(concern);
-                return Semantics(
-                  label: '$concern, ${isSelected ? 'selected' : 'not selected'}',
-                  button: true,
-                  child: GestureDetector(
-                    onTap: () {
-                      setState(() {
-                        if (isSelected) {
-                          _concerns.remove(concern);
-                        } else {
-                          _concerns.add(concern);
-                        }
-                      });
-                    },
-                    child: Chip(
-                      label: Text(concern),
-                      backgroundColor: isSelected
-                          ? const Color(0xFF7F77DD).withOpacity(0.1)
-                          : Colors.white,
-                      side: BorderSide(
-                        color: isSelected
-                            ? const Color(0xFF7F77DD)
-                            : Colors.grey.shade300,
-                      ),
-                      labelStyle: TextStyle(
-                        color: isSelected
-                            ? const Color(0xFF7F77DD)
-                            : Colors.black,
-                      ),
-                    ),
-                  ),
-                );
-              }).toList(),
+            _buildChips(_categoryOptions, _makeupCategories),
+            const SizedBox(height: 24),
+
+            // -- Question 2: Preferences --
+            const Text(
+              'Any preferences?',
+              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
             ),
+            const SizedBox(height: 4),
+            const Text(
+              'Select all that apply.',
+              style: TextStyle(color: Colors.grey, fontSize: 13),
+            ),
+            const SizedBox(height: 12),
+            _buildChips(_preferenceOptions, _preferences),
             const SizedBox(height: 32),
-            // Build my routine button
+
+            // Build my profile button
+            // Disabled until the user picks at least one makeup category.
+            // Preferences (Q2) are optional.
             Semantics(
-              label: 'Build my routine button',
+              label: 'Build my profile button',
               button: true,
               child: SizedBox(
                 width: double.infinity,
@@ -170,14 +171,13 @@ class _QuizViewState extends State<QuizView> {
                       borderRadius: BorderRadius.circular(12),
                     ),
                   ),
-                  onPressed: _skinType == null || _concerns.isEmpty
-                        ? null
-                        : _finishQuiz,
-                  child: const Text('Build my routine →'),
+                  onPressed: _makeupCategories.isEmpty ? null : _finishQuiz,
+                  child: const Text('Build my profile →'),
                 ),
               ),
             ),
             const SizedBox(height: 24),
+
           ],
         ),
       ),

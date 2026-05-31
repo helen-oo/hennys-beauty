@@ -9,13 +9,15 @@ import 'package:hennys_beauty/views/quiz_view.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:hennys_beauty/l10n/app_localizations.dart';
 
-
+// Sets up the four ChangeNotifier providers via MultiProvider
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   runApp(const MainApp());
 }
 
+// Root widget of the app. Wraps MaterialApp with the active locale from
+// UserProvider so language changes propagate to every localized widget.
 class MainApp extends StatelessWidget {
   const MainApp({super.key});
 

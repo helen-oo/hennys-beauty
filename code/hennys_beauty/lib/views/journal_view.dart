@@ -8,7 +8,6 @@ import 'package:hennys_beauty/widgets/journal_entry_card.dart';
 import 'package:hennys_beauty/models/wishlist_entry.dart';
 import 'package:hennys_beauty/providers/wishlist_provider.dart';
 import 'package:hennys_beauty/l10n/app_localizations.dart';
-import 'package:hennys_beauty/theme.dart';
 import 'package:path_provider/path_provider.dart';
 
 // Shows a form to log today's makeup look, notes, and a photo.

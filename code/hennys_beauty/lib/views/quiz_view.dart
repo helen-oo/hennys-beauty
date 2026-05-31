@@ -3,7 +3,7 @@ import 'package:provider/provider.dart';
 import 'package:hennys_beauty/models/user_profile.dart';
 import 'package:hennys_beauty/providers/user_provider.dart';
 import 'package:hennys_beauty/views/home_view.dart';
-import 'package:hennys_beauty/l10n/app_localizations.dart';
+import 'package:hennys_beauty/theme.dart';
 
 // Collects the user's makeup categories and preferences,
 // saves a UserProfile, then navigates to HomeView.
@@ -60,14 +60,15 @@ class _QuizViewState extends State<QuizView> {
       makeupCategories: _makeupCategories,
       preferences: _preferences,
     );
-    final userProvider = context.read<UserProvider>();
+    final userProvider = Provider.of<UserProvider>(context, listen: false);
     await userProvider.saveProfile(profile);
-    if (!mounted) return;
+    if (!context.mounted) return;
     Navigator.pushReplacement(
       context,
       MaterialPageRoute(builder: (_) => const HomeView()),
     );
   }
+
 
 
   // Builds a row of multi-select chips from a list of options.
@@ -92,17 +93,11 @@ class _QuizViewState extends State<QuizView> {
             },
             child: Chip(
               label: Text(option),
-              backgroundColor: isSelected
-                  ? const Color(0xFF7F77DD)
-                  : Colors.white,
+              backgroundColor: isSelected ? AppColors.lilac : AppColors.surface,
               side: BorderSide(
-                color: isSelected
-                    ? const Color(0xFF7F77DD)
-                    : Colors.grey.shade300,
+                color: isSelected ? AppColors.lilac : AppColors.hairline,
               ),
-              labelStyle: TextStyle(
-                color: isSelected ? Colors.white : Colors.black,
-              ),
+              labelStyle: Theme.of(context).textTheme.labelLarge,
             ),
           ),
         );
@@ -115,40 +110,37 @@ class _QuizViewState extends State<QuizView> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(AppLocalizations.of(context)!.appTitle),
-        backgroundColor: const Color(0xFF7F77DD),
-        foregroundColor: Colors.white,
+        title: const Text("Henny's Beauty"),
       ),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
 
             // Welcome Header
             Text(
-              AppLocalizations.of(context)!.quizHeading,
-              style: const TextStyle(
-                fontSize: 22,
-                fontWeight: FontWeight.bold,
-              ),
+              "Welcome to Henny's Beauty!",
+              style: Theme.of(context).textTheme.displaySmall,
             ),
             const SizedBox(height: 8),
             Text(
-              AppLocalizations.of(context)!.quizSubheading,
-              style: const TextStyle(color: Colors.grey),
+              "Answer 2 quick questions and we'll help you discover products you'll love.",
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                color: AppColors.mutedInk,
+              ),
             ),
             const SizedBox(height: 24),
 
-            // Question 1: Makeup categories
+            // Question 1: Makeup categorie
             Text(
-              AppLocalizations.of(context)!.quizQ1,
-              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+              'What makeup do you use?',
+              style: Theme.of(context).textTheme.titleMedium,
             ),
             const SizedBox(height: 4),
             Text(
-              AppLocalizations.of(context)!.selectAllThatApply,
-              style: const TextStyle(color: Colors.grey, fontSize: 13),
+              'Select all that apply.',
+              style: Theme.of(context).textTheme.bodySmall,
             ),
             const SizedBox(height: 12),
             _buildChips(_categoryOptions, _makeupCategories),
@@ -156,35 +148,29 @@ class _QuizViewState extends State<QuizView> {
 
             // Question 2: Preferences
             Text(
-              AppLocalizations.of(context)!.quizQ2,
-              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+              'Any preferences?',
+              style: Theme.of(context).textTheme.titleMedium,
             ),
             const SizedBox(height: 4),
             Text(
-              AppLocalizations.of(context)!.selectAllThatApply,
-              style: const TextStyle(color: Colors.grey, fontSize: 13),
+              'Select all that apply.',
+              style: Theme.of(context).textTheme.bodySmall,
             ),
             const SizedBox(height: 12),
             _buildChips(_preferenceOptions, _preferences),
             const SizedBox(height: 32),
 
             // Build my profile button
+            // Disabled until the user picks at least one makeup category.
+            // Preferences are optional.
             Semantics(
               label: 'Build my profile button',
               button: true,
               child: SizedBox(
                 width: double.infinity,
                 child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF7F77DD),
-                    foregroundColor: Colors.white,
-                    padding: const EdgeInsets.symmetric(vertical: 16),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                  ),
                   onPressed: _makeupCategories.isEmpty ? null : _finishQuiz,
-                  child: Text(AppLocalizations.of(context)!.quizButton),
+                  child: const Text('Build my profile →'),
                 ),
               ),
             ),

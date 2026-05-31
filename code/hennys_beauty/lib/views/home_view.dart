@@ -6,8 +6,6 @@ import 'package:hennys_beauty/views/journal_view.dart';
 import 'package:hennys_beauty/views/profile_view.dart';
 import 'package:hennys_beauty/views/wishlist_view.dart';
 
-// The main shell of the app after the quiz. Hosts the bottom NavigationBar
-// and switches between the five tab views.
 class HomeView extends StatefulWidget {
   const HomeView({super.key});
 

@@ -8,6 +8,8 @@ import 'package:hennys_beauty/widgets/journal_entry_card.dart';
 import 'package:hennys_beauty/models/wishlist_entry.dart';
 import 'package:hennys_beauty/providers/wishlist_provider.dart';
 import 'package:hennys_beauty/l10n/app_localizations.dart';
+import 'package:hennys_beauty/theme.dart';
+import 'package:path_provider/path_provider.dart';
 
 // Shows a form to log today's makeup look, notes, and a photo.
 // Also shows a list of all past journal entries below the form.
@@ -50,15 +52,31 @@ class _JournalViewState extends State<JournalView> {
   // Saves the photo file path to _photoPath if a photo was taken.
   Future<void> _takePhoto() async {
     final picker = ImagePicker();
-    // Camera works on phones; desktop (macOS) must use the gallery.
+
+    // Camera works on phones; desktop/macOS uses gallery.
     final source = (Platform.isIOS || Platform.isAndroid)
         ? ImageSource.camera
         : ImageSource.gallery;
+
     final photo = await picker.pickImage(source: source);
-    // Only update if the user actually picked or took a photo.
-    if (photo != null) {
-      setState(() => _photoPath = photo.path);
-    }
+
+    // If the user cancels, do nothing.
+    if (photo == null) return;
+
+    // Get the app's permanent documents folder.
+    // We copy the photo here so it does not disappear later.
+    final appDir = await getApplicationDocumentsDirectory();
+
+    // Make a unique file name for the saved photo.
+    final fileName = 'journal_photo_${DateTime.now().millisecondsSinceEpoch}.jpg';
+
+    // Copy the picked photo into the app's documents folder.
+    final savedPhoto = await File(photo.path).copy('${appDir.path}/$fileName');
+
+    // Save the permanent photo path.
+    setState(() {
+      _photoPath = savedPhoto.path;
+    });
   }
 
 

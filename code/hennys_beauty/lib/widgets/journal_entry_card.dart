@@ -13,7 +13,6 @@ class JournalEntryCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-
     final locale = Localizations.localeOf(context).languageCode;
     final String formattedDate =
         DateFormat.yMMMd(locale).format(entry.createdAt);
@@ -108,7 +107,7 @@ class JournalEntryCard extends StatelessWidget {
               ),
 
               // Show a small photo thumbnail if the user took a photo.
-              if (entry.photo != null) ...[
+              if (entry.photo != null && entry.photo!.isNotEmpty) ...[
                 const SizedBox(width: 8),
                 ClipRRect(
                   borderRadius: BorderRadius.circular(8),

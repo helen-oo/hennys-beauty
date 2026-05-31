@@ -2,8 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:hennys_beauty/models/user_profile.dart';
 import 'package:hennys_beauty/providers/user_provider.dart';
+import 'package:hennys_beauty/l10n/app_localizations.dart';
 
-class ProfileView extends StatefulWidget{
+// Profile screen where the user can update their makeup preferences and language.
+
+class ProfileView extends StatefulWidget {
   const ProfileView({super.key});
 
   @override
@@ -13,29 +16,26 @@ class ProfileView extends StatefulWidget{
 
 class _ProfileViewState extends State<ProfileView> {
   // Local copies of the profile selections.
-  // These are edited here first, then saved when the user taps Save.
   late List<String> _makeupCategories;
   late List<String> _preferences;
 
-  // Available options — same lists as the quiz
+  // Available options for the user to select from
   final List<String> _categoryOptions = [
-    'Foundation / BB cream',
-    'Lip products',
-    'Eye makeup',
-    'Blush / Bronzer',
+    'Foundation', 'Blush', 'Bronzer', 'Eyeshadow',
+    'Eyeliner', 'Eyebrow', 'Mascara', 'Lipstick',
+    'Lip Liner', 'Nail Polish',
   ];
 
   final List<String> _preferenceOptions = [
-    'Oil free',
-    'Hypoallergenic',
-    'Vegan',
-    'Cruelty free',
+    'Vegan', 'Cruelty Free', 'Natural', 'Organic',
+    'Chemical Free', 'Oil Free', 'Alcohol Free',
+    'Silicone Free', 'Gluten Free', 'Hypoallergenic',
+    'No Talc', 'EcoCert',
   ];
 
 
+
   // Reads the saved profile from the provider once when the screen opens.
-  // context.read is used here (not watch/Consumer) because initState runs
-  // only once and we do not need to rebuild when the provider changes.
   @override
   void initState() {
     super.initState();
@@ -55,15 +55,14 @@ class _ProfileViewState extends State<ProfileView> {
       locale: userProvider.profile?.locale ?? 'en',
     );
     await userProvider.saveProfile(updated);
-    if (!context.mounted) return;
+    if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Profile saved!')),
+      SnackBar(content: Text(AppLocalizations.of(context)!.profileSaved)),
     );
   }
 
 
   // Builds a row of multi-select chips from a list of options.
-  // Same pattern as QuizView — tapping toggles the chip in selectedList.
   Widget _buildChips(List<String> options, List<String> selectedList) {
     return Wrap(
       spacing: 8,
@@ -107,7 +106,7 @@ class _ProfileViewState extends State<ProfileView> {
   @override
   Widget build(BuildContext context) {
     // Consumer rebuilds when setLocale() is called so the
-    // SegmentedButton reflects the new language immediately
+    // SegmentedButton reflects the new language immediately.
     return Consumer<UserProvider>(
       builder: (context, userProvider, _) {
         return SingleChildScrollView(
@@ -116,46 +115,45 @@ class _ProfileViewState extends State<ProfileView> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
 
-              // -- Header --
-              const Text(
-                'My Profile',
-                style: TextStyle(
+              // Header
+              Text(
+                AppLocalizations.of(context)!.profileTitle,
+                style: const TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
                 ),
               ),
               const SizedBox(height: 24),
 
-              // -- Makeup categories --
-              const Text(
-                'What makeup do you use?',
-                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+              // Makeup categories question
+              Text(
+                AppLocalizations.of(context)!.quizQ1,
+                style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
               ),
               const SizedBox(height: 4),
-              const Text(
-                'Select all that apply.',
-                style: TextStyle(color: Colors.grey, fontSize: 13),
+              Text(
+                AppLocalizations.of(context)!.selectAllThatApply,
+                style: const TextStyle(color: Colors.grey, fontSize: 13),
               ),
               const SizedBox(height: 12),
               _buildChips(_categoryOptions, _makeupCategories),
               const SizedBox(height: 24),
 
-              // -- Preferences --
-              const Text(
-                'Any preferences?',
-                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+              // Preferences question
+              Text(
+                AppLocalizations.of(context)!.quizQ2,
+                style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
               ),
               const SizedBox(height: 4),
-              const Text(
-                'Select all that apply.',
-                style: TextStyle(color: Colors.grey, fontSize: 13),
+              Text(
+                AppLocalizations.of(context)!.selectAllThatApply,
+                style: const TextStyle(color: Colors.grey, fontSize: 13),
               ),
               const SizedBox(height: 12),
               _buildChips(_preferenceOptions, _preferences),
               const SizedBox(height: 24),
 
-              // -- Save button --
-              // Disabled if no makeup category is selected
+              // Save button
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton(
@@ -168,7 +166,7 @@ class _ProfileViewState extends State<ProfileView> {
                     ),
                   ),
                   onPressed: _makeupCategories.isEmpty ? null : _saveProfile,
-                  child: const Text('Save changes'),
+                  child: Text(AppLocalizations.of(context)!.profileSaveButton),
                 ),
               ),
               const SizedBox(height: 32),
@@ -176,12 +174,9 @@ class _ProfileViewState extends State<ProfileView> {
               const Divider(),
               const SizedBox(height: 24),
 
-              // -- Language switcher (Spec 3.7) --
-              // SegmentedButton shows two options: English and Spanish.
-              // Tapping one calls setLocale() which saves the new locale
-              // and notifies all listeners so the whole app rebuilds.
-              const Text(
-                'Language',
+              // Language switcher
+              Text(
+                AppLocalizations.of(context)!.profileLanguage,
                 style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
               ),
               const SizedBox(height: 12),

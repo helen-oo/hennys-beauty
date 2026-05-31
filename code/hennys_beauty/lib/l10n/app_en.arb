@@ -1,0 +1,278 @@
+{
+    "@@locale": "en",
+
+    "appTitle": "Henny's Beauty",
+    "@appTitle": { "description": "The app name shown in the app bar" },
+
+    "navHome": "Home",
+    "@navHome": { "description": "Bottom navigation label for Home tab" },
+
+    "navDiscover": "Discover",
+    "@navDiscover": { "description": "Bottom navigation label for Discover tab" },
+
+    "navRoutine": "My Wishlist",
+    "@navRoutine": { "description": "Bottom navigation label for Wishlist tab" },
+
+    "navJournal": "Journal",
+    "@navJournal": { "description": "Bottom navigation label for Journal tab" },
+
+    "navProfile": "Profile",
+    "@navProfile": { "description": "Bottom navigation label for Profile tab" },
+
+    "quizHeading": "Let's set up your makeup profile",
+    "@quizHeading": { "description": "Main heading on the quiz screen" },
+
+    "quizSubheading": "Answer 2 quick questions and we'll help you discover products you'll love.",
+    "@quizSubheading": { "description": "Subheading on the quiz screen" },
+
+    "quizQ1": "What makeup do you use?",
+    "@quizQ1": { "description": "Question 1 on quiz and profile screens" },
+
+    "quizQ2": "Any preferences?",
+    "@quizQ2": { "description": "Question 2 on quiz and profile screens" },
+
+    "selectAllThatApply": "Select all that apply.",
+    "@selectAllThatApply": { "description": "Instruction under multi-select chip groups" },
+
+    "quizButton": "Build my profile →",
+    "@quizButton": { "description": "Submit button on the quiz screen" },
+
+    "routineTitle": "Wishlist",
+    "@routineTitle": { "description": "Title on the Wishlist screen" },
+
+    "routineEmpty": "Your wishlist is empty",
+    "@routineEmpty": { "description": "Empty state heading on Wishlist screen" },
+
+    "routineEmptySubtitle": "Discover products and add them to your wishlist.",
+    "@routineEmptySubtitle": { "description": "Empty state subtitle on Wishlist screen" },
+
+
+    "profileTitle": "My Profile",
+    "@profileTitle": { "description": "Title on the Profile screen" },
+
+    "profileSaveButton": "Save changes",
+    "@profileSaveButton": { "description": "Save button on the Profile screen" },
+
+    "profileSaved": "Profile saved!",
+    "@profileSaved": { "description": "Snackbar message after saving profile" },
+
+    "profileLanguage": "Language",
+    "@profileLanguage": { "description": "Language section label on Profile screen" },
+
+
+    "homeWelcome": "Welcome back",
+    "@homeWelcome": { "description": "Greeting at the top of the Home tab" },
+
+    "homeSubtitle": "Here's your beauty space.",
+    "@homeSubtitle": { "description": "Subtitle under the greeting on the Home tab" },
+
+    "homeStatSaved": "Saved products (Wishlist)",
+    "@homeStatSaved": { "description": "Label under the saved-products count on the Home tab" },
+
+    "homeStatJournal": "Journal entries",
+    "@homeStatJournal": { "description": "Label under the journal-entries count on the Home tab" },
+
+    "homeProfileTitle": "Your profile",
+    "@homeProfileTitle": { "description": "Heading for the profile summary section on the Home tab" },
+
+    "homeProfileEmpty": "No profile yet — take the quiz to get started.",
+    "@homeProfileEmpty": { "description": "Shown on the Home tab when the user has no profile yet" },
+
+    "homeMakeupLabel": "Makeup",
+    "@homeMakeupLabel": { "description": "Sub-label above the makeup categories chips on the Home tab" },
+
+    "homePreferencesLabel": "Preferences",
+    "@homePreferencesLabel": { "description": "Sub-label above the preferences chips on the Home tab" },
+
+    "homeQuickActions": "Quick actions",
+    "@homeQuickActions": { "description": "Heading for the shortcut tiles section on the Home tab" },
+
+    "homeActionDiscoverTitle": "Discover products",
+    "@homeActionDiscoverTitle": { "description": "Title of the Discover shortcut tile on the Home tab" },
+
+    "homeActionDiscoverSub": "Swipe through makeup picks",
+    "@homeActionDiscoverSub": { "description": "Subtitle of the Discover shortcut tile on the Home tab" },
+
+    "homeActionWishlistTitle": "My Wishlist",
+    "@homeActionWishlistTitle": { "description": "Title of the Wishlist shortcut tile on the Home tab" },
+
+    "homeActionWishlistSub": "{count} saved",
+    "@homeActionWishlistSub": {
+        "description": "Subtitle of the Wishlist shortcut tile, showing how many products are saved",
+        "placeholders": {
+            "count": { "type": "int" }
+        }
+    },
+
+    "homeActionJournalTitle": "Journal",
+    "@homeActionJournalTitle": { "description": "Title of the Journal shortcut tile on the Home tab" },
+
+    "homeActionJournalSub": "{count} entries",
+    "@homeActionJournalSub": {
+        "description": "Subtitle of the Journal shortcut tile, showing how many entries are saved",
+        "placeholders": {
+            "count": { "type": "int" }
+        }
+    },
+
+    "homeActionProfileTitle": "Edit profile",
+    "@homeActionProfileTitle": { "description": "Title of the Profile shortcut tile on the Home tab" },
+
+    "homeActionProfileSub": "Update categories & preferences",
+    "@homeActionProfileSub": { "description": "Subtitle of the Profile shortcut tile on the Home tab" },
+
+
+    "journalToday": "Today — {date}",
+    "@journalToday": {
+        "description": "Date header at the top of the journal entry form",
+        "placeholders": {
+            "date": { "type": "DateTime", "format": "yMMMd" }
+        }
+    },
+
+    "journalRatingQuestion": "How did your makeup look today?",
+    "@journalRatingQuestion": { "description": "Heading above the makeup rating slider in the journal form" },
+
+    "journalRatingSemantics": "Makeup look rating slider, value {value} out of 5",
+    "@journalRatingSemantics": {
+        "description": "Accessibility label for the rating slider, announcing the current value",
+        "placeholders": {
+            "value": { "type": "int" }
+        }
+    },
+
+    "journalRatingBad": "Bad",
+    "@journalRatingBad": { "description": "Label under the left end of the rating slider" },
+
+    "journalRatingGreat": "Great",
+    "@journalRatingGreat": { "description": "Label under the right end of the rating slider" },
+
+    "journalNotesLabel": "Notes",
+    "@journalNotesLabel": { "description": "Section label above the notes text field in the journal form" },
+
+    "journalNotesHint": "How did your makeup look today?",
+    "@journalNotesHint": { "description": "Hint text shown inside the empty notes text field" },
+
+    "journalMyProducts": "My Products",
+    "@journalMyProducts": { "description": "Section label above the owned-products chips in the journal form" },
+
+    "journalNoProducts": "No products yet — tap 'I have this product' on your Wishlist.",
+    "@journalNoProducts": { "description": "Shown in the journal form when the user has no owned products" },
+
+    "journalSeeAll": "See all ({count})",
+    "@journalSeeAll": {
+        "description": "Button label that opens the full owned-products picker",
+        "placeholders": {
+            "count": { "type": "int" }
+        }
+    },
+
+    "journalTakePhoto": "Take Photo",
+    "@journalTakePhoto": { "description": "Label on the take-photo button in the journal form" },
+
+    "journalTakePhotoSemantics": "Take a photo",
+    "@journalTakePhotoSemantics": { "description": "Accessibility label for the take-photo button" },
+
+    "journalRemovePhotoSemantics": "Remove photo",
+    "@journalRemovePhotoSemantics": { "description": "Accessibility label for the remove-photo icon button" },
+
+    "journalSaveButton": "Save Entry",
+    "@journalSaveButton": { "description": "Label on the save-entry button in the journal form" },
+
+    "journalSaveSemantics": "Save journal entry",
+    "@journalSaveSemantics": { "description": "Accessibility label for the save-entry button" },
+
+    "journalSaved": "Entry saved!",
+    "@journalSaved": { "description": "Snackbar message confirming a journal entry was saved" },
+
+    "journalSheetTitle": "Your makeup",
+    "@journalSheetTitle": { "description": "Title of the bottom sheet that lists every owned product" },
+
+    "journalSheetDone": "Done",
+    "@journalSheetDone": { "description": "Button label that closes the owned-products bottom sheet" },
+
+    "journalPastEntries": "Past Entries",
+    "@journalPastEntries": { "description": "Heading above the list of previously saved journal entries" },
+
+    "journalNoEntries": "No entries yet.",
+    "@journalNoEntries": { "description": "Empty-state message shown when no journal entries exist yet" },
+
+
+    "wishlistUndoTooltip": "Undo",
+    "@wishlistUndoTooltip": { "description": "Tooltip for the undo button in the wishlist header" },
+
+    "wishlistRedoTooltip": "Redo",
+    "@wishlistRedoTooltip": { "description": "Tooltip for the redo button in the wishlist header" },
+
+    "wishlistRemoveTooltip": "Remove from wishlist",
+    "@wishlistRemoveTooltip": { "description": "Tooltip for the delete icon on a wishlist entry" },
+
+    "wishlistHaveProduct": "I have this product",
+    "@wishlistHaveProduct": { "description": "Button on a wishlist entry that marks the product as owned" },
+
+    "wishlistOwnedBadge": "Owned",
+    "@wishlistOwnedBadge": { "description": "Badge shown in place of the 'I have this product' button once the entry is marked owned" },
+
+    "wishlistAddedToMakeup": "{name} added to My Makeup!",
+    "@wishlistAddedToMakeup": {
+        "description": "Snackbar message after marking a wishlist product as owned",
+        "placeholders": {
+            "name": { "type": "String" }
+        }
+    },
+
+
+    "discoverRetry": "Retry",
+    "@discoverRetry": { "description": "Button label that re-runs the product fetch after an error" },
+
+    "discoverAllSeenTitle": "You've seen all products!",
+    "@discoverAllSeenTitle": { "description": "Heading shown on the Discover tab once every product has been swiped" },
+
+    "discoverAllSeenSubtitle": "Check your Wishlist tab to see what you saved.",
+    "@discoverAllSeenSubtitle": { "description": "Subtitle under the all-seen heading on the Discover tab" },
+
+    "discoverProductsLeft": "{count} products left",
+    "@discoverProductsLeft": {
+        "description": "Counter shown at the top of the Discover tab indicating how many cards are still to swipe",
+        "placeholders": {
+            "count": { "type": "int" }
+        }
+    },
+
+    "discoverSkipSemantics": "Skip product",
+    "@discoverSkipSemantics": { "description": "Accessibility label for the skip floating action button" },
+
+    "discoverSaveSemantics": "Save product to wishlist",
+    "@discoverSaveSemantics": { "description": "Accessibility label for the save-to-wishlist floating action button" },
+
+    "discoverError": "No products found. Try different preferences.",
+    "@discoverError": { "description": "Error message shown when the Makeup API returns no products" },
+
+
+    "productCardSemantics": "{name} by {brand}. Swipe right to save, swipe left to skip.",
+    "@productCardSemantics": {
+        "description": "Accessibility label that wraps a product card on the Discover tab",
+        "placeholders": {
+            "name": { "type": "String" },
+            "brand": { "type": "String" }
+        }
+    },
+
+    "productCardSaveOverlay": "Save",
+    "@productCardSaveOverlay": { "description": "Large overlay label that appears while dragging a product card to the right" },
+
+    "productCardSkipOverlay": "Skip",
+    "@productCardSkipOverlay": { "description": "Large overlay label that appears while dragging a product card to the left" },
+
+    "productCardNoImage": "No image",
+    "@productCardNoImage": { "description": "Placeholder text shown when a product has no image or the image fails to load" },
+
+    "journalEntrySemantics": "Journal entry from {date}. Rating {rating} out of 5.",
+    "@journalEntrySemantics": {
+        "description": "Accessibility label wrapping a past journal entry card",
+        "placeholders": {
+            "date": { "type": "DateTime", "format": "yMMMd" },
+            "rating": { "type": "int" }
+        }
+    }
+}

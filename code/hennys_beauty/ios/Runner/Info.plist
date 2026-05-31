@@ -26,6 +26,10 @@
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSCameraUsageDescription</key>
+	<string>Henny's Beauty needs camera access so you can take a progress photo for your makeup journal entry.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Henny's Beauty needs photo library access so you can attach an existing photo to your makeup journal entry.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

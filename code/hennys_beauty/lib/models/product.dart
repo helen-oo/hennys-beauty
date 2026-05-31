@@ -1,5 +1,5 @@
 
-// Represents a single skincare product returned from the API
+// Represents a single makeup product returned from the API
 
 class Product {
   // The unique identifier for this product
@@ -17,6 +17,9 @@ class Product {
   // The category of the product
   final String category;
 
+  // Preference tags from the API
+  final List<String> tags;
+
 
   // Creates a Product with all of its identifying details.
   // Parameters:
@@ -25,12 +28,14 @@ class Product {
   //  - brand: the brand name
   //  - imageUrl: link to the product image
   //  - category: product type
+  //  - tags: preference tags from the API
   Product({
     required this.id,
     required this.name,
     required this.brand,
     required this.imageUrl,
     required this.category,
+    this.tags = const [],
   });
 
 
@@ -46,20 +51,10 @@ class Product {
       brand: json['brand'] ?? '',
       imageUrl: json['image_link'] ?? '',
       category: json['product_type'] ?? '',
+      tags: (json['tag_list'] as List<dynamic>?)
+        ?.map((t) => t.toString())
+        .toList() ??
+        [],
     );
-  }
-
-
-  // Converts this Product to a JSON map for local file storage.
-  // Returns:
-  //  - a map of key-value pairs representing this product
-  Map<String, dynamic> toJson() {
-    return {
-      'id': id,
-      'name': name,
-      'brand': brand,
-      'imageUrl': imageUrl,
-      'category': category,
-    };
   }
 }

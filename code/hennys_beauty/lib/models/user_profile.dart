@@ -1,6 +1,9 @@
+import 'package:json_annotation/json_annotation.dart';
 
-// Represents the user's makeup profile collected during the quiz
+part 'user_profile.g.dart';
 
+// Represents the user's makeup profile collected during the quiz.
+@JsonSerializable()
 class UserProfile {
   // The makeup categories the user picked
   final List<String> makeupCategories;
@@ -8,11 +11,11 @@ class UserProfile {
   // The product preferences the user picked
   final List<String> preferences;
 
-  // The language code that user prefer
+  // The language code the user prefers
   final String locale;
 
-
-  // Creates a UserProfile with the user's makeup categories, preferences, and language code.
+  // Creates a UserProfile with the user's makeup categories, preferences,
+  // and language code.
   // Parameters:
   //  - makeupCategories: the makeup types the user selected in the quiz
   //  - preferences: the product preferences the user selected in the quiz
@@ -20,32 +23,13 @@ class UserProfile {
   UserProfile({
     required this.makeupCategories,
     required this.preferences,
-    this.locale ='en',
+    this.locale = 'en',
   });
 
-
   // Creates a UserProfile from a JSON map loaded from local file storage.
-  // Parameters:
-  //  - json: a map of key-value pairs previously saved by toJson()
-  // Returns:
-  //  - a UserProfile reconstructed from the stored data
-  factory UserProfile.fromJson(Map<String, dynamic> json) {
-    return UserProfile(
-      makeupCategories: (json['makeupCategories'] as List<dynamic>).cast<String>(),
-      preferences: (json['preferences'] as List<dynamic>).cast<String>(),
-      locale: json['locale'] ?? 'en',
-    );
-  }
-
+  factory UserProfile.fromJson(Map<String, dynamic> json) =>
+      _$UserProfileFromJson(json);
 
   // Converts this UserProfile to a JSON map for local file storage.
-  // Returns:
-  //  - a map of key-value pairs representing this profile
-  Map<String, dynamic> toJson() {
-    return {
-      'makeupCategories': makeupCategories,
-      'preferences': preferences,
-      'locale': locale,
-    };
-  }
+  Map<String, dynamic> toJson() => _$UserProfileToJson(this);
 }

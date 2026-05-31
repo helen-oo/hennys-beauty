@@ -53,8 +53,8 @@ class UserProvider extends ChangeNotifier {
     _locale = Locale(languageCode);
     _profile = UserProfile(
       makeupCategories: _profile!.makeupCategories,
-    preferences: _profile!.preferences,
-    locale: languageCode,
+      preferences: _profile!.preferences,
+      locale: languageCode,
     );
     await _storage.saveProfile(_profile!);
     notifyListeners();

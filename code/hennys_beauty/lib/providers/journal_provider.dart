@@ -9,19 +9,19 @@ class JournalProvider extends ChangeNotifier {
   List<JournalEntry> _entries = [];
 
   // Whether the entries are still being loaded from the file
-  bool dataLoading = true;
+  bool isLoading = true;
 
   // The storage service used to save and load entries
   final StorageService _storage = StorageService();
 
   // Returns a copy of the current entries list, or empty while loading
-  List<JournalEntry> get entries => dataLoading ? [] : List.from(_entries);
+  List<JournalEntry> get entries => isLoading ? [] : List.from(_entries);
 
 
   // Loads journal entries from local storage when the app starts.
   Future<void> loadEntries() async {
     _entries = await _storage.loadJournalEntries();
-    dataLoading = false;
+    isLoading = false;
     notifyListeners();
   }
 
@@ -30,11 +30,11 @@ class JournalProvider extends ChangeNotifier {
   // Parameters:
   //  - entry: the JournalEntry to add
   Future<void> addEntry(JournalEntry entry) async {
-    dataLoading = true;
+    isLoading = true;
     notifyListeners();
     _entries.add(entry);
     await _storage.saveJournalEntries(_entries);
-    dataLoading = false;
+    isLoading = false;
     notifyListeners();
   }
 }

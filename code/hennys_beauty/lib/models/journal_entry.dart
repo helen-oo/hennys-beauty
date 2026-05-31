@@ -1,22 +1,33 @@
+import 'package:json_annotation/json_annotation.dart';
+
+part 'journal_entry.g.dart';
 
 // Represents a single daily makeup journal entry.
 
+@JsonSerializable()
 class JournalEntry {
   // The unique identifier for the entry
+  @JsonKey(defaultValue: '')
   final String id;
 
-  // The date this entry was created at
+  // The date this entry was created.
+  @JsonKey(name: 'date')
   final DateTime createdAt;
 
-  // How the user's makeup look turned out, rated between 1 to 5
+  // How the user's makeup look turned out, rated between 1 and 5
+  @JsonKey(defaultValue: 1)
   final int rating;
 
   // Optional notes the user wrote about their makeup look that day
+  @JsonKey(defaultValue: '')
   final String notes;
 
   // The progress photo, null if no photo was taken
   final String? photo;
 
+  // The names of products that the user wore that day
+  @JsonKey(defaultValue: <String>[])
+  final List<String> products;
 
   // Creates a JournalEntry with all of its fields.
   // Parameters:
@@ -25,41 +36,18 @@ class JournalEntry {
   //  - rating: look rating from 1 to 5
   //  - notes: optional notes about the user's makeup look
   //  - photo: the progress photo
+  //  - products: names of the makeup products
   JournalEntry({
     required this.id,
     required this.createdAt,
     required this.rating,
     this.notes = '',
     this.photo,
+    this.products = const [],
   });
 
+  factory JournalEntry.fromJson(Map<String, dynamic> json) =>
+      _$JournalEntryFromJson(json);
 
-  // Creates a JournalEntry from a JSON map loaded from a local JSON file.
-  // Parameters:
-  //  - json: a map of key-value pairs previously saved by toJson()
-  // Returns:
-  //  - a JournalEntry reconstructed from the stored data
-  factory JournalEntry.fromJson(Map<String, dynamic> json) {
-    return JournalEntry(
-      id: json['id'] ?? '',
-      createdAt: DateTime.parse(json['date']),
-      rating: json['rating'] ?? 1,
-      notes: json['notes'] ?? '',
-      photo: json['photo'],
-    );
-  }
-
-
-  // Converts this JournalEntry to a JSON map for local file storage.
-  // Returns:
-  //  - a map of key-value pairs representing this entry
-  Map<String, dynamic> toJson() {
-    return {
-      'id': id,
-      'date': createdAt.toIso8601String(),
-      'rating': rating,
-      'notes': notes,
-      'photo': photo,
-    };
-  }
+  Map<String, dynamic> toJson() => _$JournalEntryToJson(this);
 }

@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'package:path_provider/path_provider.dart';
 import 'package:hennys_beauty/models/user_profile.dart';
-import 'package:hennys_beauty/models/routine_entry.dart';
+import 'package:hennys_beauty/models/wishlist_entry.dart';
 import 'package:hennys_beauty/models/journal_entry.dart';
 
 // Handles all local data persistence by reading and writing JSON files
@@ -11,7 +11,7 @@ import 'package:hennys_beauty/models/journal_entry.dart';
 class StorageService {
   // File names for each data type stored on device
   static const String _profileFile = 'user_profile.json';
-  static const String _routineFile = 'routine.json';
+  static const String _routineFile = 'wishlist.json';
   static const String _journalFile = 'journal_entries.json';
 
 
@@ -60,26 +60,26 @@ class StorageService {
   }
 
 
-  // Saves the user's routine to a JSON file on device.
+  // Saves the user's wishlist to a JSON file on device.
   // Parameters:
-  //  - entries: the list of RoutineEntry objects to save
-  Future<void> saveRoutine(List<RoutineEntry> entries) async {
+  //  - entries: the list of WishlistEntry objects to save
+  Future<void> saveWishlist(List<WishlistEntry> entries) async {
     final file = await _localFile(_routineFile);
     final jsonList = entries.map((e) => e.toJson()).toList();
     await file.writeAsString(jsonEncode(jsonList));
   }
 
 
-  // Loads the user's routine from its JSON file.
-  // Returns an empty list if no routine file exists yet.
+  // Loads the user's wishlist from its JSON file.
+  // Returns an empty list if no wishlist file exists yet.
   // Returns:
-  //  - the saved list of RoutineEntry objects, or an empty list
-  Future<List<RoutineEntry>> loadRoutine() async {
+  //  - the saved list of WishlistEntry objects, or an empty list
+  Future<List<WishlistEntry>> loadWishlist() async {
     try {
       final file = await _localFile(_routineFile);
       final jsonString = await file.readAsString();
       final jsonList = jsonDecode(jsonString) as List<dynamic>;
-      return jsonList.map((e) => RoutineEntry.fromJson(e)).toList();
+      return jsonList.map((e) => WishlistEntry.fromJson(e)).toList();
     } catch (e) {
       return [];
     }

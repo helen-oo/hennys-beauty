@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:hennys_beauty/l10n/app_localizations.dart';
+import 'package:hennys_beauty/views/discover_view.dart';
+import 'package:hennys_beauty/views/home_tab.dart';
+import 'package:hennys_beauty/views/journal_view.dart';
 import 'package:hennys_beauty/views/profile_view.dart';
-import 'package:hennys_beauty/views/routine_view.dart';
+import 'package:hennys_beauty/views/wishlist_view.dart';
 
 class HomeView extends StatefulWidget {
   const HomeView({super.key});
@@ -12,15 +16,29 @@ class HomeView extends StatefulWidget {
 class _HomeViewState extends State<HomeView> {
   int _index = 0;
 
-  // Placeholder views for each tab — replaced as screens are built
-  final List<Widget> _views = const [
-    Center(child: Text('Home')),
-    Center(child: Text('Discover')),
-    RoutineView(),
-    Center(child: Text('Journal')),
-    ProfileView(),
-  ];
+  // Views for each tab in the bottom navigation bar.
+  // Initialized in initState so _navigate (an instance method) can be
+  // passed to HomeTab — instance methods can't be used in field initializers.
+  late List<Widget> _views;
 
+  @override
+  void initState() {
+    super.initState();
+    // Views for each tab in the bottom navigation bar.
+    _views = [
+      HomeTab(onNavigate: _navigate),
+      const DiscoverView(),
+      const WishlistView(),
+      const JournalView(),
+      const ProfileView(),
+    ];
+  }
+
+
+  // Switches to the tab at the given index.
+  void _navigate(int index) {
+    setState(() => _index = index);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -28,34 +46,32 @@ class _HomeViewState extends State<HomeView> {
       body: _views[_index],
       bottomNavigationBar: NavigationBar(
         selectedIndex: _index,
-        onDestinationSelected: (index) {
-          setState(() => _index = index);
-        },
-        destinations: const [
+        onDestinationSelected: _navigate,
+        destinations: [
           NavigationDestination(
-            icon: Icon(Icons.home_outlined),
-            selectedIcon: Icon(Icons.home),
-            label: 'Home',
+            icon: const Icon(Icons.home_outlined),
+            selectedIcon: const Icon(Icons.home),
+            label: AppLocalizations.of(context)!.navHome,
           ),
           NavigationDestination(
-            icon: Icon(Icons.search_outlined),
-            selectedIcon: Icon(Icons.search),
-            label: 'Discover',
+            icon: const Icon(Icons.search_outlined),
+            selectedIcon: const Icon(Icons.search),
+            label: AppLocalizations.of(context)!.navDiscover,
           ),
           NavigationDestination(
-            icon: Icon(Icons.list_outlined),
-            selectedIcon: Icon(Icons.list),
-            label: 'Routine',
+            icon: const Icon(Icons.list_outlined),
+            selectedIcon: const Icon(Icons.list),
+            label: AppLocalizations.of(context)!.navRoutine,
           ),
           NavigationDestination(
-            icon: Icon(Icons.book_outlined),
-            selectedIcon: Icon(Icons.book),
-            label: 'Journal',
+            icon: const Icon(Icons.book_outlined),
+            selectedIcon: const Icon(Icons.book),
+            label: AppLocalizations.of(context)!.navJournal,
           ),
           NavigationDestination(
-            icon: Icon(Icons.person_outlined),
-            selectedIcon: Icon(Icons.person),
-            label: 'Profile',
+            icon: const Icon(Icons.person_outlined),
+            selectedIcon: const Icon(Icons.person),
+            label: AppLocalizations.of(context)!.navProfile,
           ),
         ],
       ),

@@ -35,20 +35,29 @@ When the app is launched for the first time, users take a short quiz about their
 - A target device or simulator — macOS, iOS, and Android are all supported
 
 ### 1. Clone Repo
+
+```bash
 git clone git@gitlab.cs.washington.edu:cse340-26sp-students/as-final-xjiang04-htn2502.git
 cd as-final-xjiang04-htn2502/code/hennys_beauty
+```
 
 ### 2. Install Dependencies
+
+```bash
 flutter pub get
 dart run build_runner build --delete-conflicting-outputs
+```
 
 ### 3. Run App
+
+```bash
 flutter run
+```
 
 ### 4. Backend API (Makeup API)
 - The app fetches makeup product data from the public Makeup API at https://makeup-api.herokuapp.com/api/v1/products.json.
 - No API key or authentication is required.
-- HTTP requests are from the user's quiz answers
+- HTTP requests are filtered by `product_type` and tag values based on the user's quiz answers.
 - The response is parsed into Product objects in lib/models/product.dart, then displayed as swipeable cards in the Discover tab.
 - If the API is unreachable, the Discover tab shows a localized "No products found" message with a Retry button.
 
@@ -65,6 +74,7 @@ All third-party packages are declared in `pubspec.yaml` and installed by `flutte
 - json_annotation: Generated symmetric fromJson / toJson for persisted models
 - intl: Locale-aware date formatting
 - json_serializable + build_runner: Code generation for `fromJson` / `toJson`
+- google_fonts: Custom typography from Google Fonts
 
 ### API Keys
 No API keys are required.
@@ -77,6 +87,7 @@ No API keys are required.
 - `pubspec.yaml`: Dependencies and the `l10n: generate: true` flag.
 - `l10n.yaml`: `flutter gen-l10n` config.
 - `lib/main.dart`: Sets up the app
+- `lib/theme.dart`: Centralized color palette (`AppColors`) and `ThemeData` setup
 - `lib/l10n/`: Internationalization
     - `app_en.arb`: English strings
     - `app_es.arb`: Spanish translations

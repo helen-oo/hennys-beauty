@@ -62,7 +62,7 @@ class _QuizViewState extends State<QuizView> {
     );
     final userProvider = Provider.of<UserProvider>(context, listen: false);
     await userProvider.saveProfile(profile);
-    if (!context.mounted) return;
+    if (!mounted) return;
     Navigator.pushReplacement(
       context,
       MaterialPageRoute(builder: (_) => const HomeView()),

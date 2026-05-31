@@ -65,6 +65,7 @@ All third-party packages are declared in `pubspec.yaml` and installed by `flutte
 - json_annotation: Generated symmetric fromJson / toJson for persisted models
 - intl: Locale-aware date formatting
 - json_serializable + build_runner: Code generation for `fromJson` / `toJson`
+- google_fonts: Custom typography from Google Fonts
 
 ### API Keys
 No API keys are required.

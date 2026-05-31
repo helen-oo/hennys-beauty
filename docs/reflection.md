@@ -32,7 +32,6 @@ Two Inclusive Design Tips the app follows:
 
 
 ## Resources Used
-Cite anything (website or other resource) or anyone that assisted you in creating your solution to this assignment.
 
 ### From Flutter Documents
 Flutter classes & widgets viewed: ` Data Persistence`, `ReorderableListView.builder`, `ReorderableDragStartListener`, `CustomPainter`, `Canvas`, `Paint`, `Path`, `Slider`, `CheckboxListTile`, `FilterChip`, `SegmentedButton`, `DraggableScrollableSheet`, `StatefulBuilder`, `FloatingActionButton`, `Wrap`, `NavigationBar`, `GestureDetector` (`onPanUpdate`, `onPanEnd`), `Transform.translate`, `Transform.rotate`, `ClipRRect`, `Image.network`, `Image.file`, `TextEditingController`, `Semantics`, `MaterialApp.localizationsDelegates`, `MaterialApp.supportedLocales`, `Locale`, `Localizations.localeOf`.

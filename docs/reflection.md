@@ -46,7 +46,7 @@ Packages used (beyond what was covered in lecture):
 - [`path_provider`](https://pub.dev/packages/path_provider)
 
 ### Generative AI
-- "Review my code to check if there are any bugs": This was actually very helpful. Claude caught a few real issues we didn’t notice before, like an http client in api_service.dart that was never closed, a mismatch between Product.fromJson and toJson that could have silently dropped data if we ever tried to round-trip it, and a wishlist UX bug where users could keep tapping “I have this product” even after it was already marked as owned. After we applied the fixes, everything worked as expected.
+- "Review my code to check if there are any bugs": This was actually very helpful for us to double check before submitting our final project. Claude caught a few real issues we didn’t notice before, like an http client in api_service.dart that was never closed, a mismatch between Product.fromJson and toJson that could have silently dropped data if we ever tried to round-trip it, and a wishlist UX bug where users could keep tapping “I have this product” even after it was already marked as owned. After we applied the fixes, everything worked as expected.
 
 
 ## How the project challenged and deepened our understanding

@@ -8,16 +8,13 @@ import 'package:hennys_beauty/views/home_view.dart';
 import 'package:hennys_beauty/views/quiz_view.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:hennys_beauty/l10n/app_localizations.dart';
-
-// Sets up the four ChangeNotifier providers via MultiProvider
+import 'package:hennys_beauty/theme.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   runApp(const MainApp());
 }
 
-// Root widget of the app. Wraps MaterialApp with the active locale from
-// UserProvider so language changes propagate to every localized widget.
 class MainApp extends StatelessWidget {
   const MainApp({super.key});
 
@@ -54,12 +51,7 @@ class MainApp extends StatelessWidget {
               GlobalWidgetsLocalizations.delegate,
               GlobalCupertinoLocalizations.delegate,
             ],
-            theme: ThemeData(
-              colorScheme: ColorScheme.fromSeed(
-                seedColor: const Color(0xFF7F77DD),
-              ),
-              useMaterial3: true,
-            ),
+            theme: AppTheme.light,
             home: userProvider.isLoading ? const Scaffold(
               body: Center(
                 child: CircularProgressIndicator(),

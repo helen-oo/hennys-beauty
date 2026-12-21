@@ -1,12 +1,10 @@
 # Henny's Beauty
 
-## Student Information
+A bilingual (English/Spanish) makeup companion app built with Flutter and Dart. Discover products by swiping, save a wishlist with undo/redo, and keep a photo journal of your looks.
 
-Name: Helen Jiang, Jenny Hoang
+**Built by:** Helen Jiang and Jenny Hoang
 
-CSE netid: xjiang04, htn2502
-
-email: xjiang04@uw.edu, htn2502@uw.edu
+**Tech:** Flutter, Dart, Provider, REST API, json_serializable
 
 ## About This App
 
